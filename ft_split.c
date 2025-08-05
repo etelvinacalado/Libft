@@ -32,6 +32,20 @@ static int	ft_qtd_words(const char *s, char marker)
 	return (counter);
 }
 
+static char	**free_allocation(char **split, int j)
+{
+	int	i;
+
+	i = 0;
+	while (i < j)
+	{
+		free(split[i]);
+		i++;
+	}
+	free(split);
+	return (NULL);
+}
+
 static char	*ft_malloc_word(const char *s, char c)
 {
 	int		len;
@@ -59,6 +73,8 @@ char	**ft_split(char const *s, char c)
 	char	**target;
 	int		i;
 
+	if (!s)
+		return (NULL);
 	target = malloc((ft_qtd_words(s, c) + 1) * sizeof(char *));
 	if (!target)
 		return (NULL);
@@ -69,7 +85,7 @@ char	**ft_split(char const *s, char c)
 		{
 			target[i] = ft_malloc_word(s, c);
 			if (!target[i])
-				return (NULL);
+				return (free_allocation(target, i));
 			i++;
 			while (*s && *s != c)
 				s++;
@@ -77,6 +93,6 @@ char	**ft_split(char const *s, char c)
 		else
 			s++;
 	}
-	target[i] = 0;
+	target[i] = NULL;
 	return (target);
 }
